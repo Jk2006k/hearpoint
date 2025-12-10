@@ -6,7 +6,7 @@ const PlaylistList = () => {
   const [playlists, setPlaylists] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const baseUrl = import.meta.env.VITE_ENV == "development" ? "http://localhost:8080" : "https://almostus.onrender.com"
+  const baseUrl = import.meta.env.VITE_ENV == "development" ? "http://localhost:8000" : "https://almostus.onrender.com"
 
   const navigate = useNavigate()
 

@@ -10,9 +10,9 @@ import { socket } from './utils/socket'
 import JoinRoom from './components/JoinRoom'
 import Room from './components/Room'
 import SongList from './components/SongList'
+import ManagePlaylist from './components/PlaylistAdmin'
 
 const App = () => {
-  // console.log(import.meta.env.VITE_ENV)
   return (
     <BrowserRouter>
             <Routes>
@@ -25,6 +25,7 @@ const App = () => {
                 <Route path='/edit/:id' element={<UploadMusic />} />
                 <Route path='/songs' element={<Songs />} />
                 <Route path='/songlist' element={<SongList/>}/>
+                <Route path="/playlist/:id/manage" element={<ManagePlaylist />} />
             </Routes>
     </BrowserRouter>
   )

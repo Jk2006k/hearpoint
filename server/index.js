@@ -1,6 +1,6 @@
 const express=require('express')
 
-const PORT=process.env.PORT || 8080
+const PORT=process.env.PORT || 8000
 const cors =require('cors')
 const connectdb=require('./config/db')
 const { app, server } = require('./config/socket')

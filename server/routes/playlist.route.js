@@ -4,7 +4,9 @@ const {
     getPlaylists,
     getPlaylistById,
     updatePlaylist,
-    deletePlaylist
+    deletePlaylist,
+    deleteSongFromPlaylist,
+    addSongsToPlaylist
 }  = require("../controllers/playlist.controller")
 
 
@@ -13,5 +15,7 @@ router.get('/all', getPlaylists)
 router.get('/:id', getPlaylistById)
 router.put("/:id", updatePlaylist)
 router.delete("/:id", deletePlaylist)
+router.put('/:id/add-songs', addSongsToPlaylist)
+router.delete('/:id/songs/:songId', deleteSongFromPlaylist)
 
 module.exports = router

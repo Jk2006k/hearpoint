@@ -1,4 +1,5 @@
 const Playlist = require('../models/playlist.model') 
+const mongoose = require('mongoose')
 
 
 const postPlaylist = async (req, res) => {
@@ -65,11 +66,59 @@ const deletePlaylist = async (req, res) => {
     }
 } 
 
+const deleteSongFromPlaylist = async (req, res) => {
+  try {
+    const { id, songId } = req.params;
+
+    // Remove the song reference from the playlist's songs array
+    const updatedPlaylist = await Playlist.findByIdAndUpdate(
+      id,
+      { $pull: { songs: songId } },
+      { new: true }
+    );
+
+    // Also update the Song document's playlist field to null
+    await require('../models/song.model').findByIdAndUpdate(
+      songId,
+      { $set: { playlist: null } }
+    );
+
+    if (!updatedPlaylist) {
+      return res.status(404).json({ message: "Playlist not found" });
+    }
+
+    res.status(200).json({
+      message: "Song removed from playlist successfully",
+      playlist: updatedPlaylist,
+    });
+  } catch (err) {
+    res.status(500).json({ message: "Error removing song from playlist", error: err.message });
+  }
+};
+
+const addSongsToPlaylist = async (req, res) => {
+  try {
+    const { id } = req.params  // playlist ID
+    const { songIds } = req.body  // array of song IDs
+
+    const updatedPlaylist = await Playlist.findByIdAndUpdate(
+      id,
+      { $addToSet: { songs: { $each: songIds } } },  // avoids duplicates
+      { new: true }
+    )
+
+    res.status(200).json(updatedPlaylist)
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to add songs', error: err.message })
+  }
+}
 
 module.exports = {
     postPlaylist,
     getPlaylists,
     getPlaylistById,
     updatePlaylist,
-    deletePlaylist
+    deletePlaylist,
+    deleteSongFromPlaylist,
+    addSongsToPlaylist
 }
